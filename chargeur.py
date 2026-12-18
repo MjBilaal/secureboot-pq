@@ -3,14 +3,25 @@ from signature import verifier
 
 
 class Chargeur:
-    def __init__(self, algo, cle_publique):
+    def __init__(self, algo, cle_publique, compteur=0):
         self.algo = algo
         self.cle_publique = cle_publique
+        # compteur anti-retour : plus petite version acceptee, il ne peut que monter
+        self.compteur = compteur
 
     def accepter(self, image):
         img = lire_image(image)
         if img["algo"] != self.algo:
             return False
+        if img["version"] < self.compteur:
+            return False
         if not verifier_format(img):
             return False
         return verifier(self.algo, self.cle_publique, img["contenu"], img["signature"])
+
+    def installer(self, image):
+        if not self.accepter(image):
+            return False
+        # l'image est acceptee donc sa version est >= au compteur
+        self.compteur = lire_image(image)["version"]
+        return True

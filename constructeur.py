@@ -1,9 +1,8 @@
-from image import assembler, creer_entete
+from image import assembler, creer_entete, message_a_signer
 from signature import signer
 
 
-def signer_image(version, contenu, algo, cle_privee):
+def signer_image(version, contenu, algo, cle_privee, naif=False):
     entete = creer_entete(version, contenu, algo)
-    # version naive : on signe seulement le contenu, pas l'en-tete
-    sig = signer(algo, cle_privee, contenu)
+    sig = signer(algo, cle_privee, message_a_signer(entete, contenu, naif))
     return assembler(entete, contenu, sig)

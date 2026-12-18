@@ -20,14 +20,14 @@ def installer(objet, nom, image):
     return ok
 
 
-if __name__ == "__main__":
+def scenario(naif):
     algo = 4  # double signature Ed25519 + ML-DSA-44
     pk, sk = generer_cles(algo)
-    objet = Chargeur(algo, pk)
+    objet = Chargeur(algo, pk, naif=naif)
 
     print("1. Le constructeur publie la v1 puis la v2")
-    v1 = signer_image(1, b"firmware v1 avec une faille", algo, sk)
-    v2 = signer_image(2, b"firmware v2 faille corrigee", algo, sk)
+    v1 = signer_image(1, b"firmware v1 avec une faille", algo, sk, naif=naif)
+    v2 = signer_image(2, b"firmware v2 faille corrigee", algo, sk, naif=naif)
 
     print("2. L'objet installe les mises a jour normalement")
     installer(objet, "v1", v1)
@@ -51,3 +51,11 @@ if __name__ == "__main__":
         print("Resultat : attaque reussie, l'objet est revenu a la v1 et refuse maintenant la vraie v2")
     else:
         print("Resultat : attaque bloquee, la v1 modifiee est refusee")
+
+
+if __name__ == "__main__":
+    print("===== Version naive : la signature couvre seulement le contenu =====")
+    scenario(naif=True)
+    print()
+    print("===== Version corrigee : la signature couvre l'en-tete et le contenu =====")
+    scenario(naif=False)

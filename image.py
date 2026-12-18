@@ -38,3 +38,9 @@ def verifier_format(img):
     if len(img["contenu"]) != img["taille"]:
         return False
     return hashlib.sha256(img["contenu"]).digest() == img["hache"]
+
+
+def message_a_signer(entete, contenu, naif=False):
+    if naif:
+        return contenu  # version naive : l'en-tete n'est pas protege
+    return entete + contenu  # correction : la signature couvre aussi l'en-tete

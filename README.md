@@ -208,8 +208,10 @@ secureboot-pq/
 
 ## Auteurs
 
-- Bilal Medj
-- Mahdi Fahs
-- Maxence Français
+| Auteur | Contributions |
+|---|---|
+| **Bilal Medj** | Implémentation initiale du projet : format d'image, signatures Ed25519 / ML-DSA, anti-retour, double signature, benchmarks et graphiques, attaque par retour de version et correctif, clé racine et révocation, script de démonstration |
+| **Mahdi Fahs** | Refonte du constructeur, du chargeur et de la clé racine (`constructeur.py`, `chargeur.py`, `racine.py`) : motif de refus exposé (`Chargeur.raison`), rejet des images, certificats et révocations malformés sans exception, code restructuré. Extension des tests anti-retour et racine (13 → 26 tests). Rédaction du README |
+| **Maxence Français** | |
 
 Encadrant : Moad Dehbi

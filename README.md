@@ -212,6 +212,6 @@ secureboot-pq/
 |---|---|
 | **Bilal Medj** | Implémentation initiale du projet : format d'image, signatures Ed25519 / ML-DSA, anti-retour, double signature, benchmarks et graphiques, attaque par retour de version et correctif, clé racine et révocation, script de démonstration |
 | **Mahdi Fahs** | Refonte du constructeur, du chargeur et de la clé racine (`constructeur.py`, `chargeur.py`, `racine.py`) : motif de refus exposé (`Chargeur.raison`), rejet des images, certificats et révocations malformés sans exception, code restructuré. Extension des tests anti-retour et racine (13 → 26 tests). Rédaction du README |
-| **Maxence Français** | |
+| **Maxence Français** | Gestion de projet : planification, découpage des tâches entre les membres, suivi du calendrier et respect des échéances. Validation : campagnes de tests, vérification des scénarios d'attaque et de révocation, contrôle de la cohérence entre le code et les résultats. Démonstration : préparation et réalisation de la vidéo et de la présentation orale. Rédaction du rapport complet (conception, analyse de sécurité, benchmarks, limites) et des diapositives |
 
 Encadrant : Moad Dehbi

@@ -5,7 +5,7 @@ import struct
 FORMAT_ENTETE = ">II32sB"
 TAILLE_ENTETE = struct.calcsize(FORMAT_ENTETE)  # 41 octets
 
-ALGOS = {1: "ed25519", 2: "ml-dsa-44", 3: "ml-dsa-65"}
+ALGOS = {1: "ed25519", 2: "ml-dsa-44", 3: "ml-dsa-65", 4: "ed25519+ml-dsa-44", 5: "ed25519+ml-dsa-65"}
 
 
 def creer_entete(version, contenu, algo):

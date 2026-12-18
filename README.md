@@ -1,7 +1,9 @@
 # SecureBoot-PQ
 
 Projet 3 du module Cryptographie avancée, M2 CDSI, INSA Hauts-de-France.
+
 Enseignant : Moad Dehbi
+
 Groupe : MEDJ Bilal, FAHS Mahdi, FRANCAIS Maxence
 
 Une chaîne de mise à jour de firmware signée, prête pour le post-quantique. Le constructeur signe ses images de firmware avec Ed25519, ML-DSA ou les deux. L'objet, simulé en Python, accepte ou refuse chaque image : il vérifie la signature, refuse les anciennes versions et vérifie que la clé qui a signé est bien certifiée par la clé racine du constructeur.
